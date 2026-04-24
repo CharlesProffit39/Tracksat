@@ -1,0 +1,43 @@
+[tool.ruff]
+line-length = 98
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = ["ERA001", "N802", "N803", "N806"]
+
+[tool.ruff.lint.pylint]
+max-statements = 100
+
+[tool.ruff.lint.per-file-ignores]
+"sharpcap_server.py" = [
+    "F821",     # error says undefined name SharpCap, but it is perfectly defined in SharpCap
+    "T201",     # cannot use logging in SharpCap, must use print
+    "E402",     # necessary formulation to correctly make imports in SharpCap
+    "UP041",    # necessary formulation to not throw an exception termination
+]
+"bp_imp85.py" = [
+    "ALL",      # imported from Baader, don't want to touch it
+]
+"simcam.py" = [
+    "N802",     # keeping StartExposure to stick to Alpyca formulation
+    "PLR0913",  # necessary number of arguments for take_picture functions
+]
+"tracksat.py" = [
+    "ASYNC110", # cannot use recommended .wait()/done() formulation
+    "F401",     # both imports are necessary even if unused
+]
+"controller.py" = [
+    "PLR0913",  # necessary number of arguments for PID class
+]
+"parser.py" = [
+    "PLR0912",  # necessary number of if statements to perform checks
+    "C901",     # idem
+]
+"log.py" = [
+    "C901",     # too many branches but it has a lot of plots so it is normal
+    "PLR0915",  # too many statements
+]
+"pass_params.py" = [
+    "SIM117",   # aiohttp requests do not support single with statement
+    "RET505",   # else return correction bug from Ruff
+]
